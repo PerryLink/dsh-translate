@@ -42,10 +42,10 @@
     "CHANGELOG.md",
     "SECURITY.md",
     "LICENSE",
-    "README-es.md",
-    "README-pt.md",
+    "README.es.md",
+    "README.pt.md",
     "docs/assets/*",
-    "README-hi.md",
+    "README.hi.md",
     "locale/*.json",
     "icon.svg"
   ],

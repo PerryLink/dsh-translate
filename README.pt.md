@@ -23,7 +23,7 @@ Apenas exibição por design: o log da sessão, o espaço de trabalho e a config
 
 Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
 
-[English](README.en.md) · [简体中文](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README.en.md) · [简体中文](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 ## O que é traduzido
 
