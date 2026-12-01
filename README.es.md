@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-translate-hero-en-dark.webp">
-  <img src="docs/assets/dsh-translate-hero-en-light.webp" width="100%" alt="dsh-translate: el traductor de página completa para DeepSeek Harness — el navegador enmascara código, rutas, comandos, URLs y nombres de producto, el host traduce con la ruta de modelo de tu propia sesión y un marcador perdido conserva el segmento original; a la derecha, los valores por defecto de Config (maxSegments 40, maxChars 6000, timeoutMs 60000)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-hero-en-light.webp" width="100%" alt="dsh-translate: el traductor de página completa para DeepSeek Harness — el navegador enmascara código, rutas, comandos, URLs y nombres de producto, el host traduce con la ruta de modelo de tu propia sesión y un marcador perdido conserva el segmento original; a la derecha, los valores por defecto de Config (maxSegments 40, maxChars 6000, timeoutMs 60000)">
 </picture>
 
 </div>
@@ -37,8 +37,8 @@ Solo de visualización por diseño: el registro de la sesión, el espacio de tra
 Un nodo de texto sin prosa restante (por ejemplo, una ruta o un fragmento de código) se omite. Si el modelo pierde, renumera o inventa un marcador, ese segmento conserva su texto original en lugar de escribir una cadena a medio enmascarar en la página.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-translate-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-translate-flow-v5-light.svg" width="100%" alt="estructura de dsh-translate: el navegador enmascara los fragmentos protegidos del DOM, el host traduce los segmentos por lotes a través de tu propia ruta de modelo y el navegador restaura los marcadores en los mismos nodos de texto; las salidas son las traducciones, los índices fallidos y el estado de la ruta">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-flow-v5-light.svg" width="100%" alt="estructura de dsh-translate: el navegador enmascara los fragmentos protegidos del DOM, el host traduce los segmentos por lotes a través de tu propia ruta de modelo y el navegador restaura los marcadores en los mismos nodos de texto; las salidas son las traducciones, los índices fallidos y el estado de la ruta">
 </picture>
 
 *Estructura: enmascarar → traducir → restaurar; `translatePage/translate` devuelve `translations[]`, `failed[]` y el provider y model realmente usados, mientras que `status` solo informa si hay una ruta resoluble. Las etiquetas del diagrama son los nombres reales de métodos, campos y configuración, así que la misma imagen sirve para los cinco idiomas.*
@@ -119,7 +119,7 @@ Estructura:
 - `typert.host.mjs` — manifiesto Typert del host
 - `client/index.js` — bundle de cliente escrito a mano: recorrido del DOM, enmascarado, caché, control flotante
 
-![suite de pruebas de dsh-translate: una ejecución real de pnpm test — 32 pruebas aprobadas, 0 fallos, en 4,6 s](docs/assets/dsh-translate-demo.gif)
+![suite de pruebas de dsh-translate: una ejecución real de pnpm test — 32 pruebas aprobadas, 0 fallos, en 4,6 s](https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-demo.gif)
 
 *Animado: la ejecución real de `pnpm test` en este checkout el 2026-11-21, reproducida con el reporter TAP de Node — 32 pruebas, 0 fallos, 4,6 s, sin red. El número de la sección Desarrollo es el que tenía la suite cuando se escribió esa línea; esta repetición es la salida actual.*
 
