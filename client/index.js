@@ -559,6 +559,7 @@ window.__ModuleLoader__.load({
           if (document.body) mount()
           else document.addEventListener('DOMContentLoaded', mount, { once: true })
           return function () {
+            document.removeEventListener('DOMContentLoaded', mount)
             if (ui !== null) ui.dispose()
             engine.dispose()
           }
