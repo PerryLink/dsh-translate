@@ -20,6 +20,10 @@ plain-JS host + hand-written client bundle). Repo-local decisions live here.
   a hand-copied descriptor list; `test/descriptors.test.mjs` fails on drift.
 - `test/*.test.mjs` — `node --test`; jsdom is used for the DOM engine tests.
 
+## Commands
+
+`pnpm test` runs the `node --test` suite; `pnpm run lint` is the static check; `pnpm run verify:self-contained` proves every import resolves inside the package; `pnpm pack` builds the release tarball. There is no build step.
+
 ## Hard rules
 
 - **Display-only.** No `session.append`, no workspace write, no DSH config write.
@@ -33,6 +37,10 @@ plain-JS host + hand-written client bundle). Repo-local decisions live here.
 - **No build step.** The client bundle is loaded raw; do not add a bundler
   without updating the loader shape and the descriptor parity test.
 
-## Checks
+## Gate
 
 `pnpm test && pnpm run lint && pnpm run verify:self-contained && pnpm pack`
+
+## Release
+
+Tag `v<x.y.z>`; `.github/workflows/release.yml` gates and publishes to npm via OIDC trusted publishing, then creates the GitHub Release from `CHANGELOG.md`.
