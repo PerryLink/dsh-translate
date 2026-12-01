@@ -90,7 +90,8 @@
     "test": "node --test \"test/**/*.test.mjs\"",
     "lint": "oxlint",
     "check:lockfile": "node scripts/check-lockfile-drift.mjs",
-    "verify:self-contained": "node scripts/verify-self-contained.mjs"
+    "verify:self-contained": "node scripts/verify-self-contained.mjs",
+    "check": "pnpm run lint && pnpm test"
   },
   "repository": {
     "type": "git",
