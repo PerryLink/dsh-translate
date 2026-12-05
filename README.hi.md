@@ -21,7 +21,7 @@ DeepSeek Harness के लिए एक एंड-टू-एंड अनुव
 > 0.2.x से अपग्रेड किया है और वह व्यवहार चाहिए, तो `dsh-param-repair` इंस्टॉल करें और इस पंक्ति को हटाएँ; पुरानी कॉन्फ़िग कुंजियाँ
 > (`repair.*`, `rosettaDataPath`) नए प्लगइन द्वारा अनदेखी की जाती हैं और प्रोफ़ाइल को विफल नहीं करतीं।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [English](README.en.md) · [简体中文](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

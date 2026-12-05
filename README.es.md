@@ -20,7 +20,7 @@ Solo de visualización por diseño: el registro de la sesión, el espacio de tra
 > 0.2.x y necesitas ese comportamiento, instala `dsh-param-repair` y elimina esta fila; las claves
 > de configuración antiguas (`repair.*`, `rosettaDataPath`) son ignoradas por el nuevo plugin y no hacen fallar el perfil.
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [English](README.en.md) · [简体中文](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

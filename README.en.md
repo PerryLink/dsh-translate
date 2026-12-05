@@ -23,7 +23,7 @@ Display-only by design: the session log, the workspace and the DSH config are ne
 > 0.2.x and need that behaviour, install `dsh-param-repair` and remove this row; old config keys
 > (`repair.*`, `rosettaDataPath`) are ignored by the new plugin and do not fail the profile.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [English](README.en.md) · [简体中文](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
