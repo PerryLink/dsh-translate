@@ -1,15 +1,16 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-hero-en-light.webp" width="100%" alt="dsh-translate: the full-page translator for DeepSeek Harness — the browser masks code, paths, commands, URLs and product names, the host translates with your own session model route, and a lost placeholder keeps the original segment; the Config defaults (maxSegments 40, maxChars 6000, timeoutMs 60000) are on the right">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-page-control-2026-12-13.png" width="100%" alt="dsh-translate real UI: the DSH Web UI Plugins page showing the page-translation plugin installed and enabled, with its injected floating control (译) at the bottom-right of the page">
 </picture>
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): with the plugin installed in an isolated profile, the Plugins page lists it as installed and enabled and its injected floating control (译) appears at the bottom-right of the page. A full-page translation run needs a working model route; the isolated capture profile has none, so the screenshot records the real installation and control (no translation was triggered) — see <code>blockedSurfaces</code> in <code>capture.json</code>.</sub>
 
 </div>
 
 # dsh-translate
 
-Current version `0.3.15`.
+Current version `0.3.16`.
 
 **Translate the whole interface into your language — with your own DSH model route, and without touching code, paths, commands or product names.**
 

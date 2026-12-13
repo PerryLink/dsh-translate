@@ -1,15 +1,16 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-hero-zh-light.webp" width="100%" alt="dsh-translate：DeepSeek Harness 的整页翻译插件——浏览器把代码、路径、命令、URL 与产品名遮成占位符，宿主用你当前会话的模型路由翻译，丢了占位符的段落保留原文；右侧是 Config 默认值（maxSegments 40、maxChars 6000、timeoutMs 60000）">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-page-control-2026-12-13.png" width="100%" alt="dsh-translate 真实界面：DSH Web UI 插件页显示「整页翻译」已安装并启用，页面右下角是插件注入的浮动翻译控件「译」">
 </picture>
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：插件装进隔离 profile 后，插件页的「已安装插件」列表显示整页翻译已启用，页面右下角出现它注入的浮动控制（译）。整页翻译需要一个可用的模型路由，隔离采集 profile 未配置模型，因此截图记录的是真实装载与控件（未触发翻译），详见 <code>capture.json</code> 的 <code>blockedSurfaces</code>。</sub>
 
 </div>
 
 # dsh-translate
 
-当前版本 `0.3.15`。
+当前版本 `0.3.16`。
 
 **把整个界面翻成你的语言——用你自己的 DSH 模型，代码、路径、命令和专名一个都不动。**
 

@@ -1,0 +1,39 @@
+[
+  {
+    "path": "docs/assets/dsh-translate-page-control-2026-12-13.png",
+    "kind": "client-ui-page",
+    "real": true,
+    "illustrative": false,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T15:12:08Z",
+    "viewport": "1440x900",
+    "browser": "Chromium 149.0.7827.55 headless via Playwright 1.61.1 (--no-sandbox)",
+    "capture_pipeline": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+    "generation_command": "DSH_HOME=<isolated mktemp dir> dsh web --no-open --port 3527\nPlaywright 1440x900 --no-sandbox: with the plugin installed in the isolated profile, open the Plugins page (installed list + the plugin's injected floating control) -> screenshot -> click the control to probe the real blocked surface",
+    "selectors": {
+      "floating_control_host": "[data-dsh-translate-ui]",
+      "floating_control_button": "[data-dsh-translate-ui] button",
+      "installed_plugin_card": "[data-plugin-package=\"dsh-translate\"]",
+      "plugins_nav": "button:has-text(\"插件\") (zh locale) / \"Plugins\" (en locale)"
+    },
+    "assertions": [
+      "locator([data-dsh-translate-ui]) count == 1",
+      "control button innerText == \"译\" (idle label) and title == \"整页翻译：只替换显示文字，代码、路径、命令与专名保持原样；再点一次还原\"",
+      "control host computed position == fixed, right 18px, bottom 18px, z-index 2147483000",
+      "locator([data-plugin-package=\"dsh-translate\"]) count == 1 with text \"整页翻译\"",
+      "page errors == 0",
+      "blocked-surface probe: clicking the control yielded the plugin's own error badge \"no model route: set provider/model in the plugin config, or send one message first so a session records a request route\""
+    ],
+    "image_sha256": "24ef06ebd2f6f135d29fc8560dfc9ca5cc7c91ad84f83d7d54b5479bc4019ca4",
+    "image_bytes": 152301,
+    "alt": "dsh-translate real UI: the page-translation plugin installed and enabled in the DSH Web UI Plugins page, with its floating control at the bottom-right",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI with dsh-translate installed and enabled in the Plugins page, showing the plugin's own injected floating page-translation control (译). No translation run: the isolated capture profile has no model route (see blockedSurfaces). Not a mockup.",
+    "blockedSurfaces": [
+      {
+        "surface": "actual full-page translation run",
+        "reason": "the client calls the host translatePage service, which resolves the model route from the plugin config pair or the newest live request header; the isolated capture profile has no model configured, so no translation output can be produced without a model provider",
+        "probe": "clicked the floating control; the plugin surfaced its real error badge \"no model route: set provider/model in the plugin config, or send one message first so a session records a request route\" (no page errors, control stayed enabled)"
+      }
+    ]
+  }
+]

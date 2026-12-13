@@ -1,15 +1,16 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-hero-en-light.webp" width="100%" alt="dsh-translate: DeepSeek Harness के लिए पूरे पेज का अनुवादक — ब्राउज़र कोड, पथ, कमांड, URL और उत्पाद नामों को placeholder में छिपाता है, host आपके ही सेशन के मॉडल रूट से अनुवाद करता है, और खोया placeholder मूल segment बनाए रखता है; दाईं ओर Config के डिफ़ॉल्ट (maxSegments 40, maxChars 6000, timeoutMs 60000)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-page-control-2026-12-13.png" width="100%" alt="dsh-translate वास्तविक इंटरफ़ेस: DSH Web UI का प्लगइन पेज दिखाता है कि पेज-अनुवाद प्लगइन इंस्टॉल और सक्षम है, और पेज के निचले दाएँ कोने में उसका इंजेक्ट किया गया फ़्लोटिंग कंट्रोल (译) है">
 </picture>
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): प्लगइन को अलग profile में इंस्टॉल करने पर प्लगइन पेज उसे इंस्टॉल एवं सक्षम दिखाता है और उसका इंजेक्ट किया गया फ़्लोटिंग कंट्रोल (译) निचले दाएँ कोने में दिखता है। पूर्ण पेज-अनुवाद के लिए एक उपलब्ध मॉडल रूट चाहिए; अलग कैप्चर profile में कोई मॉडल नहीं है, इसलिए स्क्रीनशॉट वास्तविक इंस्टॉलेशन और कंट्रोल दर्ज करता है (कोई अनुवाद नहीं चला) — <code>capture.json</code> का <code>blockedSurfaces</code> देखें।</sub>
 
 </div>
 
 # dsh-translate
 
-वर्तमान संस्करण `0.3.15`।
+वर्तमान संस्करण `0.3.16`।
 
 **पूरे इंटरफ़ेस का अनुवाद अपनी भाषा में करें — अपने ही DSH मॉडल रूट के साथ, और कोड, पथ, कमांड या उत्पाद नामों को छुए बिना।**
 

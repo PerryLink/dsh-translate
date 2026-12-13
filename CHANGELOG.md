@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.16] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real Web UI screenshot** instead of an illustrative banner — `docs/assets/dsh-translate-page-control-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI with this plugin installed in an isolated profile: the Plugins page lists the plugin as installed and enabled, and its own injected floating page-translation control (`译`) is visible at the bottom-right. A full-page translation run needs a model route, which the isolated capture profile does not have, so the capture records the real installation and control and the honest blocked surface (`capture.json` → `blockedSurfaces`); the click probe shows the plugin's real `no model route` badge. `capture.json` and `screenshots.json` are added with the capture recorded as `real: true` (selectors, assertions, sha256). The old hero banners and the demo GIF stay in `docs/assets/` for external deep links. No code/API change.
+
 ## [0.3.15] - 2026-12-13
 
 ### Fixed
