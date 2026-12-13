@@ -120,9 +120,9 @@ pnpm run lint
 - `typert.host.mjs` — होस्ट Typert मैनिफ़ेस्ट
 - `client/index.js` — हस्तलिखित क्लाइंट बंडल: DOM वॉक, मास्किंग, कैश, फ़्लोटिंग नियंत्रण
 
-![dsh-translate टेस्ट सूट: pnpm test का असली रन — 32 टेस्ट पास, 0 फेल, 4.6 सेकंड में](https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-demo.gif)
+![dsh-translate टेस्ट सूट: pnpm test का इलस्ट्रेटिव मॉकअप — 32 टेस्ट पास, 0 फेल, 4.6 सेकंड में](https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-demo.gif)
 
-*एनिमेटेड: 2026-11-21 को इस चेकआउट में `pnpm test` का असली रन, Node के TAP reporter से रीप्ले — 32 टेस्ट, 0 फेल, 4.6 सेकंड, नेटवर्क नहीं। ऊपर Development अनुभाग में लिखी संख्या उस समय की सूट है; यह रीप्ले मौजूदा आउटपुट है।*
+*एनिमेटेड: 2026-11-21 को इस चेकआउट में `pnpm test` का इलस्ट्रेटिव मॉकअप, Node के TAP reporter से रीप्ले — 32 टेस्ट, 0 फेल, 4.6 सेकंड, नेटवर्क नहीं। ऊपर Development अनुभाग में लिखी संख्या उस समय की सूट है; यह रीप्ले मौजूदा आउटपुट है।*
 
 ## लाइसेंस
 

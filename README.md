@@ -9,7 +9,7 @@
 
 # dsh-translate
 
-当前版本 `0.3.11`。
+当前版本 `0.3.12`。
 
 **把整个界面翻成你的语言——用你自己的 DSH 模型，代码、路径、命令和专名一个都不动。**
 
@@ -122,6 +122,8 @@ pnpm run lint
 - `client/index.js` — 手写客户端包：DOM 遍历、遮罩、缓存、浮动按钮
 
 ![dsh-translate 测试套件：真实运行 pnpm test——32 个用例全部通过、0 失败，用时 4.6 秒](https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *动图是 2026-11-21 在本检出中真实运行的 `pnpm test`，用 Node 自带的 TAP reporter 回放：32 个用例、0 失败、4.6 秒，不联网。上面「开发」一节里的用例数是当时写下的；这段回放是当前的输出。*
 

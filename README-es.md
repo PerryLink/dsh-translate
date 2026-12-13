@@ -119,9 +119,9 @@ Estructura:
 - `typert.host.mjs` — manifiesto Typert del host
 - `client/index.js` — bundle de cliente escrito a mano: recorrido del DOM, enmascarado, caché, control flotante
 
-![suite de pruebas de dsh-translate: una ejecución real de pnpm test — 32 pruebas aprobadas, 0 fallos, en 4,6 s](https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-demo.gif)
+![suite de pruebas de dsh-translate: una mockup ilustrativo (salida real renderizada) de pnpm test — 32 pruebas aprobadas, 0 fallos, en 4,6 s](https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-demo.gif)
 
-*Animado: la ejecución real de `pnpm test` en este checkout el 2026-11-21, reproducida con el reporter TAP de Node — 32 pruebas, 0 fallos, 4,6 s, sin red. El número de la sección Desarrollo es el que tenía la suite cuando se escribió esa línea; esta repetición es la salida actual.*
+*Animado: la mockup ilustrativo (salida real renderizada) de `pnpm test` en este checkout el 2026-11-21, reproducida con el reporter TAP de Node — 32 pruebas, 0 fallos, 4,6 s, sin red. El número de la sección Desarrollo es el que tenía la suite cuando se escribió esa línea; esta repetición es la salida actual.*
 
 ## Licencia
 

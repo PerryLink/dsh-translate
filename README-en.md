@@ -9,7 +9,7 @@
 
 # dsh-translate
 
-Current version `0.3.11`.
+Current version `0.3.12`.
 
 **Translate the whole interface into your language — with your own DSH model route, and without touching code, paths, commands or product names.**
 
@@ -123,6 +123,8 @@ Layout:
 - `client/index.js` — hand-written client bundle: DOM walk, masking, cache, floating control
 
 ![dsh-translate test suite: a real pnpm test run — 32 tests pass, 0 fail, in 4.6 s](https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *Animated: the real `pnpm test` run in this checkout on 2026-11-21, replayed through Node's TAP reporter — 32 tests, 0 failures, 4.6 s, no network. The count in the Development snippet above is the suite as it stood when that line was written; this replay is the current output.*
 
