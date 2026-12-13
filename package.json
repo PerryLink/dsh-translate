@@ -1,6 +1,6 @@
 {
   "name": "dsh-translate",
-  "version": "0.3.10",
+  "version": "0.3.11",
   "description": "Full-page translation for DeepSeek Harness: translate the rendered web GUI into your language with your own model route, preserving code, paths, commands, identifiers, numbers and product names. Display-only; the session log is never touched.",
   "keywords": [
     "dsh",
@@ -38,14 +38,14 @@
     "client",
     "cordis.patch.yml",
     "README.md",
-    "README.en.md",
+    "README-en.md",
     "CHANGELOG.md",
     "SECURITY.md",
     "LICENSE",
-    "README.es.md",
-    "README.pt.md",
+    "README-es.md",
+    "README-pt.md",
     "docs/assets/*",
-    "README.hi.md",
+    "README-hi.md",
     "locale/*.json",
     "icon.svg"
   ],

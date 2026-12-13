@@ -9,7 +9,7 @@
 
 # dsh-translate
 
-Current version `0.3.10`.
+Current version `0.3.11`.
 
 **Translate the whole interface into your language — with your own DSH model route, and without touching code, paths, commands or product names.**
 
@@ -25,7 +25,7 @@ Display-only by design: the session log, the workspace and the DSH config are ne
 
 Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
-[English](README.en.md) · [简体中文](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
+[English](README-en.md) · [简体中文](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 ## What is translated
 

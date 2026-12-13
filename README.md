@@ -9,7 +9,7 @@
 
 # dsh-translate
 
-当前版本 `0.3.10`。
+当前版本 `0.3.11`。
 
 **把整个界面翻成你的语言——用你自己的 DSH 模型，代码、路径、命令和专名一个都不动。**
 
@@ -24,7 +24,7 @@ DeepSeek Harness 的整页翻译插件：浏览器半边遍历当前页面上的
 
 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
 
-[English](README.en.md) · [简体中文](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
+[English](README-en.md) · [简体中文](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 ## 翻什么，不翻什么
 
