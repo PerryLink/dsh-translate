@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## [0.3.15] - 2026-12-13
+
+### Fixed
+
+- Placeholder loss no longer discards a whole model batch
+  ([#1](https://github.com/PerryLink/dsh-translate/issues/1)): when the model
+  changes or drops a `⟦n⟧` placeholder, only the affected segment falls back to
+  its original text and is reported in `failed`; the other segments of the same
+  call keep their translations. Previously one bad segment failed all 40 in the
+  batch, so a page dense in protected terms could look untranslated. The
+  placeholder check itself is unchanged, and transport/parse failures (stream
+  error, timeout, an answer that is not one array of the expected length) still
+  fail whole batches, because their answers cannot be attributed to segments.
+
 ## [0.3.14] - 2026-12-13
 
 ### Changed

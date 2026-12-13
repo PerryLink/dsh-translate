@@ -9,7 +9,7 @@
 
 # dsh-translate
 
-Current version `0.3.14`.
+Current version `0.3.15`.
 
 **Translate the whole interface into your language — with your own DSH model route, and without touching code, paths, commands or product names.**
 
@@ -103,7 +103,7 @@ Example: force Japanese and protect internal product names:
 |---|---|---|
 | The page is in English and I want to read it in my language. | One click on the "译" button translates the whole page: the browser masks code, paths, commands, URLs, identifiers, version numbers, hashes, digits and product names as `⟦n⟧` placeholders, the host translates the prose with your current session's model route, and the browser restores the placeholders into the original text nodes. | It touches nothing outside the rendering layer — no session-log writes, no workspace file changes, no translations written to disk; no OCR for images, Canvas or PDF previews; and it does not replace the GUI's 8 built-in locales. |
 | Does it spend my own model quota? | Yes: only the masked prose goes to the `provider` / `model` you configure, and `maxSegments`, `maxChars`, `timeoutMs` and `reasoningEffort` bound the cost; the same source segment (same target language) is translated once and cached in browser `localStorage` (up to 600 entries). | The plugin bundles no key and no provider, and never reads or stores credentials; with no usable route the button shows the reason (e.g. `no model route: ...`) and the page is left untouched. |
-| What if the model loses, changes or adds a placeholder? | That segment falls back to the original text and is reported as failed instead of writing half a placeholder into the page; the remaining segments keep their translation. | It does not guess a placeholder position or silently drop one, and does not promise flicker-free re-rendering (React may write the source back; an extremely short flicker is possible). |
+| What if the model loses, changes or adds a placeholder? | That segment falls back to the original text and is reported as failed instead of writing half a placeholder into the page; the fallback is per segment, so the rest of the batch keeps its translation. | It does not guess a placeholder position or silently drop one, and does not promise flicker-free re-rendering (React may write the source back; an extremely short flicker is possible). |
 | Can I get the original back? | Yes: click "原文" to restore the page; the original stays in memory and translations live only in the current DOM and the browser cache. | It does not change what the model actually said — the session record always keeps the original text. |
 
 ## Known limitations
@@ -118,7 +118,7 @@ Example: force Japanese and protect internal product names:
 
 ```sh
 pnpm install
-pnpm test        # 21 cases: masking/restore, placeholder checks, batching, route resolution, jsdom DOM behaviour, descriptor parity
+pnpm test        # 36 cases: masking/restore, placeholder checks, batching, route resolution, jsdom DOM behaviour, descriptor parity
 pnpm run lint
 ```
 

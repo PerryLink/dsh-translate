@@ -100,7 +100,7 @@ Ejemplo: forzar japonés y proteger nombres de producto internos:
 |---|---|---|
 | La página está en inglés y quiero verla en mi idioma. | Un clic en el botón «译» traduce la página entera: el navegador enmascara código, rutas, comandos, URL, identificadores, números de versión, hashes, dígitos y nombres de producto como marcadores `⟦n⟧`, el host traduce la prosa con la ruta de modelo de tu sesión actual y el navegador restaura los marcadores en los nodos de texto originales. | No toca nada fuera de la capa de renderizado: no escribe el registro de sesión, no cambia archivos del espacio de trabajo ni guarda traducciones en disco; no hace OCR de imágenes, Canvas ni vistas previas PDF; y no sustituye los 8 idiomas integrados de la GUI. |
 | ¿Consume mi propia cuota de modelo? | Sí: solo la prosa enmascarada llega al `provider` / `model` que configures, y `maxSegments`, `maxChars`, `timeoutMs` y `reasoningEffort` acotan el coste; el mismo segmento de origen (mismo idioma destino) se traduce una sola vez y se cachea en `localStorage` del navegador (hasta 600 entradas). | El plugin no incluye clave ni proveedor, y nunca lee ni guarda credenciales; sin ruta utilizable el botón muestra el motivo (p. ej. `no model route: ...`) y la página no se modifica. |
-| ¿Y si el modelo pierde, cambia o añade un marcador? | Ese segmento vuelve al texto original y se informa como fallido en lugar de escribir medio marcador en la página; los demás segmentos conservan su traducción. | No adivina la posición de un marcador ni lo elimina en silencio, y no promete un re-render sin parpadeo (React puede reescribir el original; es posible un parpadeo muy breve). |
+| ¿Y si el modelo pierde, cambia o añade un marcador? | Ese segmento vuelve al texto original y se informa como fallido en lugar de escribir medio marcador en la página; el retroceso es por segmento, así que el resto del lote conserva su traducción. | No adivina la posición de un marcador ni lo elimina en silencio, y no promete un re-render sin parpadeo (React puede reescribir el original; es posible un parpadeo muy breve). |
 | ¿Puedo recuperar el original? | Sí: pulsa «原文» y la página se restaura; el original permanece en memoria y las traducciones solo viven en el DOM actual y en la caché del navegador. | No cambia lo que el modelo dijo realmente: el registro de sesión conserva siempre el texto original. |
 
 ## Limitaciones conocidas
@@ -115,7 +115,7 @@ Ejemplo: forzar japonés y proteger nombres de producto internos:
 
 ```sh
 pnpm install
-pnpm test        # 21 cases: masking/restore, placeholder checks, batching, route resolution, jsdom DOM behaviour, descriptor parity
+pnpm test        # 36 cases: masking/restore, placeholder checks, batching, route resolution, jsdom DOM behaviour, descriptor parity
 pnpm run lint
 ```
 
