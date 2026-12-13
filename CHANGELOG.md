@@ -6,6 +6,8 @@
 
 ### Fixed
 
+- Docs: add the missing "current version" line to the Spanish, Portuguese and Hindi READMEs (`0.3.15`, matching `package.json`).
+
 - Placeholder loss no longer discards a whole model batch
   ([#1](https://github.com/PerryLink/dsh-translate/issues/1)): when the model
   changes or drops a `⟦n⟧` placeholder, only the affected segment falls back to
