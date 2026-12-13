@@ -95,6 +95,15 @@ Exemplo: forçar japonês e proteger nomes internos de produtos:
 - **Sem persistência**: as traduções vivem no DOM e no cache do navegador; o log da sessão, o espaço de trabalho e a configuração do DSH permanecem intactos.
 - **Sem credenciais**: o plugin nunca lê nem armazena uma chave de API; a autenticação continua com a configuração do provedor do host.
 
+## Tabela de capacidades
+
+| O que você pergunta | O que ele faz | O que ele não faz |
+|---|---|---|
+| A página está em inglês e quero lê-la no meu idioma. | Um clique no botão «译» traduz a página inteira: o navegador mascara código, caminhos, comandos, URL, identificadores, números de versão, hashes, dígitos e nomes de produto como marcadores `⟦n⟧`, o host traduz a prosa com a rota de modelo da sua sessão atual e o navegador restaura os marcadores nos nós de texto originais. | Não toca em nada fora da camada de renderização — não grava o log da sessão, não altera arquivos do workspace nem grava traduções em disco; não faz OCR de imagens, Canvas ou prévias de PDF; e não substitui os 8 idiomas embutidos da GUI. |
+| Isso gasta a minha própria cota de modelo? | Sim: só a prosa mascarada chega ao `provider` / `model` que você configurar, e `maxSegments`, `maxChars`, `timeoutMs` e `reasoningEffort` limitam o custo; o mesmo segmento de origem (mesmo idioma de destino) é traduzido uma vez e fica em cache no `localStorage` do navegador (até 600 entradas). | O plugin não inclui chave nem provider e nunca lê ou guarda credenciais; sem rota utilizável o botão só mostra o motivo (ex.: `no model route: ...`) e a página não é alterada. |
+| E se o modelo perder, mudar ou acrescentar um marcador? | Esse segmento volta ao texto original e é informado como falho, em vez de escrever meio marcador na página; os demais segmentos mantêm a tradução. | Não adivinha a posição de um marcador nem o remove em silêncio, e não promete re-renderização sem piscar (o React pode reescrever o original; um piscar muito curto é possível). |
+| Consigo voltar ao original? | Sim: clique em «原文» e a página é restaurada; o original fica na memória e as traduções vivem apenas no DOM atual e no cache do navegador. | Não muda o que o modelo realmente disse — o registro da sessão guarda sempre o texto original. |
+
 ## Limitações conhecidas
 
 - A tradução acontece na camada de renderização. Quando o React re-renderiza um nó, ele grava o original de volta; o MutationObserver reaplica a tradução em cache sem outra chamada ao modelo. Uma breve oscilação visual é possível.

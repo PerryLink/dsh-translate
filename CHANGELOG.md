@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.14] - 2026-12-13
+
+### Changed
+
+- README: add a capability table (`## 能力表` / `## Capability table` / `## Tabla de capacidades` / `## Tabela de capacidades` / `## क्षमता तालिका`) in all five languages — full-page translation and masking, the cost and privacy knobs, the placeholder-loss fallback and returning to the original, each with what the plugin does not do; the two README version stamps are synced to this release. No code/API change.
+
 ## [0.3.13] - 2026-12-13
 
 ### Changed
