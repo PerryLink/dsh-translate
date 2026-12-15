@@ -68,3 +68,9 @@ test('honours an extra glossary term', () => {
   assert.ok(result !== null)
   assert.equal(result.masked, 'Use ⟦0⟧ here')
 })
+
+test('treats non-Latin prose as translatable', () => {
+  const result = protectText('中文界面文本', [])
+  assert.ok(result !== null)
+  assert.equal(restoreText(result.masked, result.slots), '中文界面文本')
+})

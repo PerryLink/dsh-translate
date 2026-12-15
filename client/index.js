@@ -102,7 +102,7 @@ window.__ModuleLoader__.load({
     // Protection: everything that must survive translation verbatim.
     // ---------------------------------------------------------------------
     var PLACEHOLDER = /⟦(\d+)⟧/g
-    var HAS_LETTERS = /[A-Za-z]/
+    var HAS_LETTERS = /\p{L}/u
 
     // Product names are ordinary words to a model, so they are matched as literal
     // alternatives before the generic rules.
@@ -298,7 +298,9 @@ window.__ModuleLoader__.load({
 
       function applyValue(node, original, translation) {
         var parts = splitWhitespace(original)
-        var value = parts.lead + translation + parts.trail
+        var translated = splitWhitespace(translation)
+        var core = translated.core.length > 0 ? translated.core : translation
+        var value = parts.lead + core + parts.trail
         originals.set(node, original)
         displayed.set(node, value)
         if (node.nodeValue !== value) node.nodeValue = value
@@ -436,7 +438,9 @@ window.__ModuleLoader__.load({
           report()
           return
         }
-        if (targetLang === '') targetLang = status.targetLang || ''
+        // The configured targetLang (surfaced by status) wins; only an empty
+        // config falls back to the UI locale / browser language computed above.
+        if (status.targetLang) targetLang = status.targetLang
         if (targetLang === '') {
           state.error = 'target language is empty; set targetLang in the plugin config'
           report()

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.17] - 2026-12-15
+
+### Fixed
+
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies aligned to the 0.3 line.
+
 ## [Unreleased]
 
 ## [0.3.16] - 2026-12-13

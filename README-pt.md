@@ -10,7 +10,7 @@
 
 # dsh-translate
 
-Versão atual `0.3.16`。
+Versão atual `0.3.17`。
 
 **Traduza a interface inteira para o seu idioma — com a sua própria rota de modelo DSH, e sem tocar em código, caminhos, comandos ou nomes de produtos.**
 
