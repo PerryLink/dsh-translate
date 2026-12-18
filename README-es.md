@@ -10,7 +10,7 @@
 
 # dsh-translate
 
-Versión actual `0.3.17`。
+Versión actual `0.3.18`。
 
 **Traduce toda la interfaz a tu idioma — con la ruta de modelo de tu propio DSH, y sin tocar código, rutas, comandos ni nombres de producto.**
 
@@ -23,7 +23,7 @@ Solo de visualización por diseño: el registro de la sesión, el espacio de tra
 > 0.2.x y necesitas ese comportamiento, instala `dsh-param-repair` y elimina esta fila; las claves
 > de configuración antiguas (`repair.*`, `rosettaDataPath`) son ignoradas por el nuevo plugin y no hacen fallar el perfil.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [English](README-en.md) · [简体中文](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -141,7 +141,7 @@ Apache-2.0. Un plugin de la comunidad; no está afiliado con DeepSeek.
 
 ## Compatibilidad
 
-- DeepSeek Harness: `dsh-v0.3.0-rc.1` (verificado el 2026-12-13)
+- DeepSeek Harness: `dsh-v0.3.0-rc.4` (verificado el 2026-12-18)
 - Requisitos de Node y runtime: ver `package.json#engines`; contrato del host en `docs/compatibility.md`
 
 

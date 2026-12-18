@@ -10,7 +10,7 @@
 
 # dsh-translate
 
-当前版本 `0.3.17`。
+当前版本 `0.3.18`。
 
 **把整个界面翻成你的语言——用你自己的 DSH 模型，代码、路径、命令和专名一个都不动。**
 
@@ -23,7 +23,7 @@ DeepSeek Harness 的整页翻译插件：浏览器半边遍历当前页面上的
 > 要保留原功能请安装 `dsh-param-repair` 并移除本行；旧配置键（`repair.*`、`rosettaDataPath`）在新插件里会被忽略，
 > 不会导致 profile 加载失败。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [English](README-en.md) · [简体中文](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -143,7 +143,7 @@ Apache-2.0。社区插件，与 DeepSeek 官方无关。
 
 ## 兼容性
 
-- DeepSeek Harness：`dsh-v0.3.0-rc.1`（2026-12-13 验证）
+- DeepSeek Harness：`dsh-v0.3.0-rc.4`（2026-12-18 验证）
 - Node 与运行时要求：见 `package.json#engines`；宿主契约见 `docs/compatibility.md`
 
 
