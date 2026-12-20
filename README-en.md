@@ -10,7 +10,7 @@
 
 # dsh-translate
 
-Current version `0.3.18`.
+Current version `0.3.19`.
 
 **Translate the whole interface into your language — with your own DSH model route, and without touching code, paths, commands or product names.**
 
