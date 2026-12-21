@@ -5,7 +5,7 @@
 # segments. Every key below is a Config field (Schemastery); invalid values
 # fail the profile load loudly.
 - insert:
-    - id: dsh-translate
+    - id: perrylink-translate
       name: dsh-translate
       config:
         enabled: true
