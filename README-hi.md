@@ -1,256 +1,111 @@
-<div align="center">
-
-<picture>
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-page-control-2026-12-13.png" width="100%" alt="dsh-translate वास्तविक इंटरफ़ेस: DSH Web UI का प्लगइन पेज दिखाता है कि पेज-अनुवाद प्लगइन इंस्टॉल और सक्षम है, और पेज के निचले दाएँ कोने में उसका इंजेक्ट किया गया फ़्लोटिंग कंट्रोल (译) है">
-</picture>
-
-<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): प्लगइन को अलग profile में इंस्टॉल करने पर प्लगइन पेज उसे इंस्टॉल एवं सक्षम दिखाता है और उसका इंजेक्ट किया गया फ़्लोटिंग कंट्रोल (译) निचले दाएँ कोने में दिखता है। पूर्ण पेज-अनुवाद के लिए एक उपलब्ध मॉडल रूट चाहिए; अलग कैप्चर profile में कोई मॉडल नहीं है, इसलिए स्क्रीनशॉट वास्तविक इंस्टॉलेशन और कंट्रोल दर्ज करता है (कोई अनुवाद नहीं चला) — <code>capture.json</code> का <code>blockedSurfaces</code> देखें।</sub>
-
-</div>
-
 # dsh-translate
 
-वर्तमान संस्करण `0.3.20`।
+> अपने स्वयं के DSH मॉडल रूट का उपयोग करके पूरे वेब UI को अपनी भाषा में अनुवाद करें — जबकि कोड, पथ, कमांड और उत्पाद नाम अपरिवर्तित रहते हैं।
 
-**पूरे इंटरफ़ेस का अनुवाद अपनी भाषा में करें — अपने ही DSH मॉडल रूट के साथ, और कोड, पथ, कमांड या उत्पाद नामों को छुए बिना।**
-
-DeepSeek Harness के लिए एक एंड-टू-एंड अनुवादक। ब्राउज़र वाला आधा हिस्सा पृष्ठ के टेक्स्ट पर चलता है, हर उस स्पैन को मास्क करता है जो जस का तस रहना चाहिए (कोड ब्लॉक और इनलाइन कोड, फ़ाइल पथ, शेल कमांड, URL, पहचानकर्ता, संस्करण, हैश, संख्याएँ, उत्पाद नाम) और उन्हें, `⟦n⟧` प्लेसहोल्डर में बदल देता है, फिर शेष गद्य को होस्ट वाले हिस्से को भेजता है। होस्ट **उसी मॉडल रूट से अनुवाद करता है जो आपका वर्तमान सत्र पहले से उपयोग करता है**, ब्राउज़र प्लेसहोल्डर बहाल करता है और परिणाम को उन्हीं टेक्स्ट नोड्स में वापस लिखता है। मूल प्रति मेमोरी में रहती है; **Original** पर एक क्लिक पृष्ठ को बहाल कर देता है।
-
-डिज़ाइन से केवल-प्रदर्शन: सत्र लॉग, कार्यस्थान और DSH कॉन्फ़िग कभी नहीं लिखे जाते। ट्रांसक्रिप्ट ठीक वही रखता है जो मॉडल ने कहा था।
-
-> **0.3.0 से, `dsh-translate` पूर्ण-पृष्ठ अनुवादक है।** पहले वाला "विक्रेता पैरामीटर
-> मैपिंग + नियतात्मक JSON रिपेयर" प्लगइन अब
-> [`dsh-param-repair`](https://github.com/PerryLink/dsh-param-repair) (1.0.0) है। यदि आपने
-> 0.2.x से अपग्रेड किया है और वह व्यवहार चाहिए, तो `dsh-param-repair` इंस्टॉल करें और इस पंक्ति को हटाएँ; पुरानी कॉन्फ़िग कुंजियाँ
-> (`repair.*`, `rosettaDataPath`) नए प्लगइन द्वारा अनदेखी की जाती हैं और प्रोफ़ाइल को विफल नहीं करतीं।
-
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
-
-[English](README-en.md) · [简体中文](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
-
-## क्या अनुवादित होता है
-
-| अनुवादित | जस का तस रखा गया |
-|---|---|
-| सहायक गद्य, तर्क सारांश, टूल आउटपुट गद्य | फ़ेंस्ड और इनलाइन कोड (`code` / `pre`) |
-| Markdown शीर्षक, सूचियाँ, तालिकाएँ, लिंक लेबल | फ़ाइल पथ, globs, कमांड और फ़्लैग, URL, ईमेल |
-| बटन, लेबल, सेटिंग्स पाठ | JSON कुंजियाँ, env vars, `dsh-*` / `snake_case` / `camelCase` पहचानकर्ता |
-| अन्य प्लगइन्स का पाठ (छिपे पॉपओवर सहित) | संस्करण, हैश, सादे संख्याएँ, और `⟦n⟧` प्लेसहोल्डर |
-| — | उत्पाद नाम: DeepSeek Harness, Cordis, npm, GitHub, Gitee, GitCode, Phocinae, PerryLink, … |
-
-जिस टेक्स्ट नोड में कोई गद्य नहीं बचता (उदाहरण के लिए कोई पथ या कोड स्पैन), उसे छोड़ दिया जाता है। यदि मॉडल कोई प्लेसहोल्डर खो देता है, उसे फिर से क्रमांकित करता है या गढ़ लेता है, तो वह खंड अपना मूल टेक्स्ट रखता है, बजाय पृष्ठ में आधा-मास्क किया गया स्ट्रिंग लिखने के।
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-flow-v5-light.svg" width="100%" alt="dsh-translate संरचना: ब्राउज़र DOM में संरक्षित spans को mask करता है, host आपके ही मॉडल रूट से batches में अनुवाद करता है, और ब्राउज़र placeholders को उन्हीं text nodes में बहाल करता है; आउटपुट हैं translations, failed indexes और route का status">
-</picture>
-
-*संरचना: mask → translate → restore; `translatePage/translate` `translations[]`, `failed[]` और वास्तव में इस्तेमाल किया गया provider व model लौटाता है, जबकि `status` केवल बताता है कि route हल हो सकता है या नहीं। चित्र के लेबल असली method, field और config नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम करता है।*
-
-## इंस्टॉल
+[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · हिन्दी
 
 ```sh
-dsh plugin --profile <name> add dsh-translate
+dsh plugin --profile web add dsh-translate
 ```
 
-Web GUI को पुनः लोड करें: नीचे-दाएँ एक **Translate** पिल दिखाई देता है। पृष्ठ का अनुवाद करने के लिए एक बार क्लिक करें (यह **Original** हो जाता है); बहाल करने के लिए फिर क्लिक करें।
+> सामुदायिक प्लगइन, DeepSeek से संबद्ध नहीं। मुख्य रिपॉज़िटरी: [PerryLink/dsh-translate](https://github.com/PerryLink/dsh-translate)।
 
-## आवश्यकताएँ
+![dsh-translate real screenshot: DSH Web UI Plugins page showing Full-page Translation enabled with the floating translate control in the bottom-right corner](docs/assets/dsh-translate-page-control-2026-12-13.png)
 
-अनुवाद **आपके अपने मॉडल** का उपयोग करता है, कोई बंडल की गई कुंजी नहीं और कोई बंडल किया गया प्रदाता नहीं:
+*वास्तविक स्क्रीनशॉट (2026-12-13, DSH `dsh-v0.3.0-rc.1`): अलग प्रोफ़ाइल में सक्षम प्लगइन, जिसके नीचे-दाएँ कोने में फ़्लोटिंग अनुवाद नियंत्रण दिखाई दे रहा है।*
 
-1. प्रोफ़ाइल को एक `llm` सेवा और काम करता हुआ प्रदाता चाहिए (एक सामान्य चैट पहले ही इसे सिद्ध कर देता है);
-2. रूट डिफ़ॉल्ट रूप से किसी लाइव सत्र द्वारा दर्ज किए गए नवीनतम `request/header` का उपयोग करता है, इसलिए पहले एक संदेश भेजें — या कॉन्फ़िग में `provider` / `model` पिन करें।
+## परिचय
 
-रूट के बिना नियंत्रण कारण दिखाता है (उदाहरण के लिए `no model route: …`) और पृष्ठ को छोड़ दिया जाता है।
+`dsh-translate` DeepSeek Harness वेब GUI के लिए केवल-प्रदर्शन पूर्ण-पृष्ठ अनुवाद प्लगइन है। ब्राउज़र में, यह कोड ब्लॉक, इनलाइन कोड, फ़ाइल पथ, शेल कमांड, URL, पहचानकर्ता, संस्करण, हैश, संख्याएँ और उत्पाद नामों को `⟦n⟧` प्लेसहोल्डर में मास्क करता है, केवल शेष गद्य को आपके सक्रिय मॉडल रूट का उपयोग करके होस्ट पर भेजता है, और DOM में प्लेसहोल्डर को हूबहू पुनर्स्थापित करता है — सेशन लॉग या वर्कस्पेस फ़ाइलों को कभी नहीं छूता।
+
+> पैकेज नाम परिवर्तन सूचना: `0.3.0` से, `dsh-translate` पूर्ण-पृष्ठ अनुवाद प्लगइन है। पिछला `0.2.x` विक्रेता पैरामीटर मैपिंग और निश्चित JSON रिपेयर प्लगइन [dsh-param-repair](https://github.com/PerryLink/dsh-param-repair) (`1.0.0`) में स्थानांतरित हो गया है। पुरानी कॉन्फ़िग कुंजियाँ (`repair.*`, `rosettaDataPath`) सुरक्षित रूप से अनदेखी की जाती हैं।
+
+## त्वरित शुरुआत
+
+1. अपने वेब प्रोफ़ाइल में प्लगइन इंस्टॉल करें:
+
+```sh
+dsh plugin --profile web add dsh-translate
+```
+
+2. DSH वेब GUI पुनः लोड करें और सुनिश्चित करें कि आपके प्रोफ़ाइल में एक कार्यशील `llm` रूट है (`request/header` स्थापित करने के लिए किसी भी सेशन में एक संदेश भेजें, या `provider` / `model` स्पष्ट रूप से सेट करें)।
+3. पृष्ठ का अनुवाद करने के लिए नीचे-दाएँ कोने में फ़्लोटिंग अनुवाद बटन पर क्लिक करें; मूल टेक्स्ट तुरंत वापस लाने के लिए फिर से क्लिक करें।
+
+## मुख्य क्षमताएँ
+
+- **तकनीकी टोकन के लिए प्लेसहोल्डर मास्किंग**: `code`/`pre` ब्लॉक, पथ, ग्लॉब, कमांड, URL, ईमेल, पर्यावरण चर, पहचानकर्ता, संस्करण, हैश, संख्याएँ और शब्दावली शब्दों की रक्षा करता है; कोई भी खंड जहाँ मॉडल किसी प्लेसहोल्डर को हटाता, बदलता या जोड़ता है, स्वतः अपने मूल टेक्स्ट पर लौट आता है।
+- **अपना स्वयं का मॉडल रूट उपयोग करें**: बिना किसी बंडल की गई कुंजी या बाहरी प्रदाता के नवीनतम `request/header` रूट (या स्पष्ट `provider`/`model` ओवरराइड) का पुनः उपयोग करता है, और चेन-ऑफ़-थॉट टोकन के भुगतान से बचने के लिए डिफ़ॉल्ट रूप से `reasoningEffort: "off"` रखता है।
+- **केवल-प्रदर्शन और स्थानीय कैश**: एक-क्लिक पुनर्स्थापना के लिए मूल टेक्स्ट मेमोरी में रखता है और डिस्क या सेशन लॉग में लिखे बिना ब्राउज़र `localStorage` में अनुवादित खंडों को कैश करता है (अधिकतम 600 प्रविष्टियाँ)।
+- **डायनामिक DOM और छिपे हुए ओवरले समर्थन**: अनुवाद से पहले स्ट्रीमिंग आउटपुट के दौरान 350ms प्रतीक्षा करता है, `MutationObserver` के माध्यम से React री-रेंडर के बाद कैश किए गए अनुवाद पुनः लागू करता है, और छिपे हुए संवादों का पूर्व-अनुवाद करता है।
+
+## यह कैसे काम करता है
+
+![dsh-translate architecture: browser masks protected spans in DOM, host batches prose to the configured model route, and browser verifies and restores placeholders into text nodes](docs/assets/dsh-translate-flow-v5-light.svg)
+
+क्लाइंट होस्ट की `translatePage` Typert सेवा (`status` और `translate`) को कॉल करता है। होस्ट `maxSegments` और `maxChars` सीमाओं के भीतर गद्य को बैच करता है और `translations[]`, `failed[]` तथा रूट स्थिति लौटाता है ताकि ब्राउज़र DOM टेक्स्ट नोड्स अपडेट करने से पहले प्लेसहोल्डर की अखंडता सत्यापित कर सके।
+
+## कमांड, टूल और UI
+
+| सतह | प्रकार | उद्देश्य |
+|---|---|---|
+| फ़्लोटिंग अनुवाद / मूल बटन | वेब नीचे-दाएँ नियंत्रण | पूर्ण-पृष्ठ अनुवाद टॉगल करें या मूल टेक्स्ट पुनर्स्थापित करें; अनुपलब्ध होने पर रूट डायग्नोस्टिक्स दिखाता है |
+| `translatePage` (`status` / `translate`) | Typert सेवा | मॉडल रूट की तत्परता रिपोर्ट करें और होस्ट पर बैच गद्य अनुवाद निष्पादित करें |
 
 ## कॉन्फ़िगरेशन
 
-प्रत्येक कुंजी एक Schemastery फ़ील्ड है; अमान्य मान प्रोफ़ाइल लोड को ज़ोरदार ढंग से विफल कर देता है।
+सभी 8 कॉन्फ़िगरेशन कुंजियाँ Schemastery द्वारा सत्यापित हैं। पूर्ण उदाहरणों और सीमाओं के लिए [docs/configuration.md](docs/configuration.md) देखें।
 
-| कुंजी | डिफ़ॉल्ट | अर्थ |
-|---|---|---|
-| `enabled` | `true` | मुख्य स्विच; `false` कुछ भी माउंट नहीं करता |
-| `targetLang` | `''` | लक्ष्य भाषा; रिक्त होने पर Web GUI लोकेल का अनुसरण करता है (जब UI अंग्रेज़ी में हो तो ब्राउज़र भाषा) |
-| `provider` / `model` | `''` | वैकल्पिक स्पष्ट रूट; **दोनों या कोई नहीं**; रिक्त होने पर नवीनतम सत्र रूट विरासत में मिलता है |
-| `maxSegments` | `40` | प्रति मॉडल कॉल खंड (1–200) |
-| `maxChars` | `6000` | प्रति मॉडल कॉल अक्षर (200–40000) |
-| `timeoutMs` | `60000` | प्रति-कॉल समय-सीमा (1000–600000) |
-| `reasoningEffort` | `off` | प्रति कॉल सोच-प्रयास: `off`, `low`, `high`, `max`; `off` सोच बंद करता है ताकि अनुवाद बैच सोच-श्रृंखला का भुगतान न करे |
-| `glossary` | `[]` | जस का तस रखने के लिए अतिरिक्त शब्द |
+| कुंजी | प्रकार | डिफ़ॉल्ट | विवरण |
+|---|---|---|---|
+| `enabled` | `boolean` | `true` | मुख्य टॉगल; `false` होने पर होस्ट कुछ भी माउंट नहीं करता |
+| `targetLang` | `string` | `""` | लक्ष्य भाषा कोड; खाली रहने पर वेब GUI या ब्राउज़र लोकेल का अनुसरण करता है |
+| `provider` / `model` | `string` | `""` | वैकल्पिक स्पष्ट रूट (दोनों सेट करें या दोनों खाली छोड़ें) |
+| `maxSegments` | `number` | `40` | प्रति मॉडल कॉल अधिकतम टेक्स्ट खंड (1–200) |
+| `maxChars` | `number` | `6000` | प्रति मॉडल कॉल अधिकतम वर्ण (200–40000) |
+| `timeoutMs` | `number` | `60000` | प्रति अनुरोध टाइमआउट मिलीसेकंड में (1000–600000) |
+| `reasoningEffort` | `'off' \| 'low' \| 'high' \| 'max'` | `'off'` | अनुवाद बैच के लिए रीज़निंग प्रयास (`off` CoT बिलिंग से बचाता है) |
+| `glossary` | `string[]` | `[]` | हूबहू सुरक्षित रखे जाने वाले अतिरिक्त उत्पाद या आंतरिक सिस्टम नाम |
 
-उदाहरण: जापानी बाध्य करें और आंतरिक उत्पाद नामों की रक्षा करें:
+## सुरक्षा सीमाएँ, अनुमतियाँ और ज्ञात सीमाएँ
 
-```yaml
-- id: dsh-translate
-  name: dsh-translate
-  config:
-    enabled: true
-    targetLang: ja
-    glossary: [Acme Ledger, Internal Ticketing]
-```
-
-## लागत और गोपनीयता
-
-- **मांग पर, केवल पृष्ठ का टेक्स्ट (छिपे पॉपओवर खुलने से पहले अनुवादित हो जाते हैं)**: नियंत्रण पर क्लिक होने तक पृष्ठभूमि में कुछ नहीं चलता; इसे बंद करने पर काम रुक जाता है।
-- **कैश**: वही स्रोत खंड (वही लक्ष्य भाषा) एक बार अनुवादित होता है और ब्राउज़र `localStorage` में कैश होता है (अधिकतम 600 प्रविष्टियाँ); साइट डेटा साफ़ करने पर यह साफ़ हो जाता है।
-- **मशीन से क्या बाहर जाता है**: केवल वह गद्य जिसमें संरक्षित स्पैन मास्क किए गए हैं, आपके द्वारा कॉन्फ़िगर किए गए प्रदाता को भेजा जाता है; पथ, कोड, कमांड और कुंजी-जैसे पहचानकर्ता अनुवाद योग्य टेक्स्ट के रूप में नहीं भेजे जाते।
-- **कोई स्थायीकरण नहीं**: अनुवाद DOM और ब्राउज़र कैश में रहते हैं; सत्र लॉग, कार्यस्थान और DSH कॉन्फ़िग अछूते रहते हैं।
-- **कोई क्रेडेंशियल नहीं**: प्लगइन कभी API कुंजी नहीं पढ़ता या संग्रहीत नहीं करता; प्रमाणीकरण होस्ट प्रदाता कॉन्फ़िगरेशन के पास ही रहता है।
-
-## क्षमता तालिका
-
-| आप पूछते हैं | यह क्या करता है | यह क्या नहीं करता |
-|---|---|---|
-| पेज अंग्रेज़ी में है और मैं उसे अपनी भाषा में देखना चाहता हूँ। | «译» बटन पर एक क्लिक पूरे पेज का अनुवाद करता है: ब्राउज़र कोड, पथ, कमांड, URL, पहचानकर्ता, संस्करण संख्याएँ, हैश, अंक और उत्पाद-नाम को `⟦n⟧` प्लेसहोल्डर के रूप में ढक देता है, होस्ट आपके वर्तमान सत्र के मॉडल-रूट से गद्य का अनुवाद करता है, और ब्राउज़र प्लेसहोल्डर को मूल टेक्स्ट नोड्स में बहाल कर देता है। | रेंडरिंग परत के बाहर कुछ नहीं बदलता — सत्र लॉग नहीं लिखता, वर्कस्पेस फ़ाइलें नहीं बदलता, अनुवाद डिस्क पर नहीं लिखता; चित्रों, Canvas या PDF पूर्वावलोकन का OCR नहीं करता; और GUI की 8 अंतर्निहित भाषाओं का विकल्प नहीं है। |
-| क्या यह मेरा अपना मॉडल कोटा खर्च करता है? | हाँ: केवल ढका हुआ गद्य आपके कॉन्फ़िगर किए `provider` / `model` तक जाता है, और `maxSegments`, `maxChars`, `timeoutMs` व `reasoningEffort` लागत सीमित करते हैं; एक ही मूल खंड (उसी लक्ष्य भाषा के लिए) एक बार अनूदित होता है और ब्राउज़र `localStorage` में कैश रहता है (अधिकतम 600 प्रविष्टियाँ)। | प्लगइन कोई key या provider शामिल नहीं करता और कभी क्रेडेंशियल नहीं पढ़ता या सहेजता; उपयोगी रूट न होने पर बटन केवल कारण दिखाता है (जैसे `no model route: ...`) और पेज नहीं बदलता। |
-| अगर मॉडल प्लेसहोल्डर खो दे, बदल दे या नया जोड़ दे तो? | वह खंड मूल पाठ पर लौट जाता है और विफल बताया जाता है, पेज में आधा प्लेसहोल्डर लिखने के बजाय; फ़ॉलबैक प्रति खंड है, इसलिए उसी बैच के बाकी खंड अपना अनुवाद बनाए रखते हैं। | प्लेसहोल्डर की जगह का अनुमान नहीं लगाता और न ही उसे चुपचाप हटाता है, और बिना झिलमिलाहट वाले पुनः-रेंडर का वादा नहीं करता (React मूल पाठ फिर लिख सकता है; बहुत छोटी झिलमिलाहट संभव है)। |
-| क्या मैं मूल पर वापस जा सकता हूँ? | हाँ: «原文» पर क्लिक करें और पेज बहाल हो जाता है; मूल पाठ स्मृति में रहता है और अनुवाद केवल वर्तमान DOM और ब्राउज़र कैश में रहते हैं। | यह नहीं बदलता कि मॉडल ने वास्तव में क्या कहा — सत्र रिकॉर्ड में हमेशा मूल पाठ रहता है। |
-
-## ज्ञात सीमाएँ
-
-- अनुवाद रेंडर परत पर होता है। जब React किसी नोड को पुनः रेंडर करता है तो वह मूल को वापस लिख देता है; MutationObserver बिना किसी अन्य मॉडल कॉल के कैश किए गए अनुवाद को फिर से लागू कर देता है। एक संक्षिप्त झिलमिलाहट संभव है।
-- स्ट्रीमिंग टेक्स्ट बदलता रहता है, इसलिए प्लगइन 350 ms की शांत अवधि के बाद अनुवाद करता है; लंबे स्ट्रीमिंग उत्तरों का अनुवाद थोड़ा बाद में मिलता है।
-- छवियों, Canvas या PDF पूर्वावलोकनों के लिए कोई OCR नहीं।
-- छिपे हुए तत्व (`display:none` पॉपओवर) भी देखे जाते हैं, इसलिए पॉपओवर खुलने पर पहले से अनुवादित होता है और दूसरी मॉडल कॉल की ज़रूरत नहीं होती।
-- GUI स्वयं पहले से आठ लोकेल देता है (en / zh / ja / es / fr / de / ru / pt); यह प्लगइन **सामग्री** और तृतीय-पक्ष प्लगइन्स के अंग्रेज़ी पाठ का अनुवाद करता है, और अंतर्निहित लोकेल सिस्टम को प्रतिस्थापित नहीं करता।
-
-## विकास
-
-```sh
-pnpm install
-pnpm test        # 36 cases: masking/restore, placeholder checks, batching, route resolution, jsdom DOM behaviour, descriptor parity
-pnpm run lint
-```
-
-लेआउट:
-
-- `index.mjs` — होस्ट प्रवेश (Config + सेवा माउंट)
-- `lib/service.mjs` — `translatePage` Typert सेवा (status / translate)
-- `lib/engine.mjs` — प्रॉम्प्ट, बैचिंग, पार्सिंग, प्लेसहोल्डर सत्यापन (कोई cordis नहीं, कोई DOM नहीं; यूनिट-परीक्षित)
-- `lib/wire.mjs` — दोनों फलकों द्वारा साझा किए गए इनवोकेशन डिस्क्रिप्टर
-- `typert.host.mjs` — होस्ट Typert मैनिफ़ेस्ट
-- `client/index.js` — हस्तलिखित क्लाइंट बंडल: DOM वॉक, मास्किंग, कैश, फ़्लोटिंग नियंत्रण
-
-![dsh-translate टेस्ट सूट: pnpm test का इलस्ट्रेटिव मॉकअप — 32 टेस्ट पास, 0 फेल, 4.6 सेकंड में](https://raw.githubusercontent.com/PerryLink/dsh-translate/main/docs/assets/dsh-translate-demo.gif)
-
-*एनिमेटेड: 2026-11-21 को इस चेकआउट में `pnpm test` का इलस्ट्रेटिव मॉकअप, Node के TAP reporter से रीप्ले — 32 टेस्ट, 0 फेल, 4.6 सेकंड, नेटवर्क नहीं। ऊपर Development अनुभाग में लिखी संख्या उस समय की सूट है; यह रीप्ले मौजूदा आउटपुट है।*
-
-## लाइसेंस
-
-Apache-2.0. एक सामुदायिक प्लगइन; DeepSeek से संबद्ध नहीं।
+- **क्रेडेंशियल और स्टोरेज**: कभी भी API कुंजियाँ नहीं पढ़ता या संग्रहीत नहीं करता और सेशन लॉग, वर्कस्पेस फ़ाइलों या DSH कॉन्फ़िग में कभी नहीं लिखता; केवल मास्क किया गया गद्य आपके कॉन्फ़िगर किए गए प्रदाता को भेजा जाता है।
+- **गैर-टेक्स्ट मीडिया**: छवियों, Canvas तत्वों या PDF पूर्वावलोकनों पर OCR नहीं करता।
+- **रेंडर-लेयर व्यवहार**: React री-रेंडर के कारण कभी-कभी `MutationObserver` द्वारा कैश किए गए अनुवाद पुनः लागू करने से पहले हल्की झलक दिख सकती है (कोई अतिरिक्त मॉडल कॉल नहीं किया जाता)।
 
 ## संगतता
 
-- DeepSeek Harness: `dsh-v0.3.0-rc.4` (2026-12-18 को सत्यापित)
-- Node और रनटाइम आवश्यकताएँ: `package.json#engines` देखें; होस्ट अनुबंध `docs/compatibility.md` में
+<!-- automd:compat -->
+DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · क्लाइंट `web` · प्रोटोकॉल `harness-profile` · लाइसेंस `Apache-2.0`
+<!-- /automd:compat -->
 
+<!-- automd:npm-downloads -->
+> npm कुल डाउनलोड: **15,457** (2026-08-16 से 2026-12-21, [आधिकारिक API](https://api.npmjs.org/downloads/point/2026-08-16:2026-12-21/dsh-translate); npm आधिकारिक गणना, CI/मिरर/बॉट सहित)
+<!-- /automd:npm-downloads -->
 
-## परिवार और आभार
+## एक्सटेंशन और उन्नत उपयोग
 
-<details>
-<summary>सभी प्लगइन खोलें</summary>
+- **समर्पित तेज़ अनुवाद रूट**: पृष्ठ अनुवाद की लागत को अपने मुख्य रीज़निंग मॉडल से अलग रखने के लिए `reasoningEffort: "off"` के साथ कम-विलंबता वाला `provider` और `model` पिन करें।
+- **कस्टम शब्दावली सुरक्षा**: आंतरिक टूल नाम, कोडनेम या डोमेन शब्द `glossary` में जोड़ें ताकि वे सभी भाषाओं में अपरिवर्तित रहें।
 
-| प्लगइन | स्थिति |
-|---|---|
-| **[dsh-aqua-input-check](https://github.com/PerryLink/dsh-aqua-input-check)** |  |
-| **[dsh-archive-check](https://github.com/PerryLink/dsh-archive-check)** |  |
-| **[dsh-auto-review](https://github.com/PerryLink/dsh-auto-review)** |  |
-| **[dsh-autotier](https://github.com/PerryLink/dsh-autotier)** | 🧊 फ़्रोज़न — रिपॉज़िटरी README देखें |
-| **[dsh-background-agents](https://github.com/PerryLink/dsh-background-agents)** | 🚫 सेवानिवृत्त — रिपॉज़िटरी README देखें |
-| **[dsh-bid-ca-precheck](https://github.com/PerryLink/dsh-bid-ca-precheck)** |  |
-| **[dsh-bid-qual-check](https://github.com/PerryLink/dsh-bid-qual-check)** |  |
-| **[dsh-budget](https://github.com/PerryLink/dsh-budget)** | 🧊 फ़्रोज़न — रिपॉज़िटरी README देखें |
-| **[dsh-cert-mcp](https://github.com/PerryLink/dsh-cert-mcp)** | 🧊 फ़्रोज़न — रिपॉज़िटरी README देखें |
-| **[dsh-check-pack](https://github.com/PerryLink/dsh-check-pack)** |  |
-| **[dsh-checkpoint-rewind](https://github.com/PerryLink/dsh-checkpoint-rewind)** |  |
-| **[dsh-claude-move](https://github.com/PerryLink/dsh-claude-move)** | 🧊 फ़्रोज़न — रिपॉज़िटरी README देखें |
-| **[dsh-click](https://github.com/PerryLink/dsh-click)** |  |
-| **[dsh-clinic](https://github.com/PerryLink/dsh-clinic)** |  |
-| **[dsh-codemod](https://github.com/PerryLink/dsh-codemod)** |  |
-| **[dsh-community-bench](https://github.com/PerryLink/dsh-community-bench)** | 🧊 फ़्रोज़न — रिपॉज़िटरी README देखें |
-| **[dsh-composer-history](https://github.com/PerryLink/dsh-composer-history)** |  |
-| **[dsh-contract-stance](https://github.com/PerryLink/dsh-contract-stance)** |  |
-| **[dsh-customs-doc-check](https://github.com/PerryLink/dsh-customs-doc-check)** |  |
-| **[dsh-data-quality](https://github.com/PerryLink/dsh-data-quality)** | 🧊 फ़्रोज़न — रेपो README देखें |
-| **[dsh-defend](https://github.com/PerryLink/dsh-defend)** | 🧊 फ़्रोज़न — रिपॉज़िटरी README देखें |
-| **[dsh-demurrage-ledger](https://github.com/PerryLink/dsh-demurrage-ledger)** |  |
-| **[dsh-dida](https://github.com/PerryLink/dsh-dida)** |  |
-| **[dsh-doublecheck](https://github.com/PerryLink/dsh-doublecheck)** |  |
-| **[dsh-draw](https://github.com/PerryLink/dsh-draw)** | 🧊 फ़्रोज़न — रिपॉज़िटरी README देखें |
-| **[dsh-drill-script-check](https://github.com/PerryLink/dsh-drill-script-check)** |  |
-| **[dsh-eia-guide-check](https://github.com/PerryLink/dsh-eia-guide-check)** |  |
-| **[dsh-emergency-plan](https://github.com/PerryLink/dsh-emergency-plan)** |  |
-| **[dsh-essay-rubric-check](https://github.com/PerryLink/dsh-essay-rubric-check)** |  |
-| **[dsh-evidence-check](https://github.com/PerryLink/dsh-evidence-check)** |  |
-| **[dsh-export-ctl-check](https://github.com/PerryLink/dsh-export-ctl-check)** |  |
-| **[dsh-fast](https://github.com/PerryLink/dsh-fast)** |  |
-| **[dsh-fmea-table-check](https://github.com/PerryLink/dsh-fmea-table-check)** |  |
-| **[dsh-forecast-penalty](https://github.com/PerryLink/dsh-forecast-penalty)** |  |
-| **[dsh-fund-research](https://github.com/PerryLink/dsh-fund-research)** |  |
-| **[dsh-github-bot](https://github.com/PerryLink/dsh-github-bot)** |  |
-| **[dsh-gongwen-flow-check](https://github.com/PerryLink/dsh-gongwen-flow-check)** |  |
-| **[dsh-gongwen-word-check](https://github.com/PerryLink/dsh-gongwen-word-check)** |  |
-| **[dsh-guard-plan-qc](https://github.com/PerryLink/dsh-guard-plan-qc)** |  |
-| **[dsh-hazchem-check](https://github.com/PerryLink/dsh-hazchem-check)** |  |
-| **[dsh-hazplan-check](https://github.com/PerryLink/dsh-hazplan-check)** |  |
-| **[dsh-hidden-risk-map](https://github.com/PerryLink/dsh-hidden-risk-map)** |  |
-| **[dsh-hs-classify](https://github.com/PerryLink/dsh-hs-classify)** |  |
-| **[dsh-icd-rule-check](https://github.com/PerryLink/dsh-icd-rule-check)** |  |
-| **[dsh-industry-research](https://github.com/PerryLink/dsh-industry-research)** |  |
-| **[dsh-lawcite-adapter](https://github.com/PerryLink/dsh-lawcite-adapter)** |  |
-| **[dsh-laya](https://github.com/PerryLink/dsh-laya)** |  |
-| **[dsh-lc-doc-check](https://github.com/PerryLink/dsh-lc-doc-check)** |  |
-| **[dsh-learning-gap-check](https://github.com/PerryLink/dsh-learning-gap-check)** |  |
-| **[dsh-library](https://github.com/PerryLink/dsh-library)** |  |
-| **[dsh-local-ai](https://github.com/PerryLink/dsh-local-ai)** |  |
-| **[dsh-lsp-actions](https://github.com/PerryLink/dsh-lsp-actions)** |  |
-| **[dsh-mask](https://github.com/PerryLink/dsh-mask)** |  |
-| **[dsh-mcp-panel](https://github.com/PerryLink/dsh-mcp-panel)** |  |
-| **[dsh-medrec-qc](https://github.com/PerryLink/dsh-medrec-qc)** |  |
-| **[dsh-memento](https://github.com/PerryLink/dsh-memento)** | 🧊 फ़्रोज़न — रेपो README देखें |
-| **[dsh-nsfc-form-check](https://github.com/PerryLink/dsh-nsfc-form-check)** |  |
-| **[dsh-nurse-record-check](https://github.com/PerryLink/dsh-nurse-record-check)** |  |
-| **[dsh-observe](https://github.com/PerryLink/dsh-observe)** |  |
-| **[dsh-origin-rvc-check](https://github.com/PerryLink/dsh-origin-rvc-check)** |  |
-| **[dsh-ota-review-check](https://github.com/PerryLink/dsh-ota-review-check)** |  |
-| **[dsh-output-styles](https://github.com/PerryLink/dsh-output-styles)** |  |
-| **[dsh-paper-doc-adapter](https://github.com/PerryLink/dsh-paper-doc-adapter)** |  |
-| **[dsh-param-repair](https://github.com/PerryLink/dsh-param-repair)** |  |
-| **[dsh-permission-rules](https://github.com/PerryLink/dsh-permission-rules)** |  |
-| **[dsh-permit-report-check](https://github.com/PerryLink/dsh-permit-report-check)** |  |
-| **[dsh-phocinae](https://github.com/PerryLink/dsh-phocinae)** |  |
-| **[dsh-phone-inbox](https://github.com/PerryLink/dsh-phone-inbox)** |  |
-| **[dsh-pipeline-check](https://github.com/PerryLink/dsh-pipeline-check)** |  |
-| **[dsh-pleading-draft](https://github.com/PerryLink/dsh-pleading-draft)** |  |
-| **[dsh-policy-brief-draft](https://github.com/PerryLink/dsh-policy-brief-draft)** |  |
-| **[dsh-power-loss-split](https://github.com/PerryLink/dsh-power-loss-split)** |  |
-| **[dsh-power-ticket-check](https://github.com/PerryLink/dsh-power-ticket-check)** |  |
-| **[dsh-ppap-check](https://github.com/PerryLink/dsh-ppap-check)** |  |
-| **[dsh-primer](https://github.com/PerryLink/dsh-primer)** |  |
-| **[dsh-protest-deadline](https://github.com/PerryLink/dsh-protest-deadline)** |  |
-| **[dsh-railway-window](https://github.com/PerryLink/dsh-railway-window)** |  |
-| **[dsh-reach](https://github.com/PerryLink/dsh-reach)** | 🧊 फ़्रोज़न — रिपॉज़िटरी README देखें |
-| **[dsh-repair-order-qc](https://github.com/PerryLink/dsh-repair-order-qc)** |  |
-| **[dsh-research-report](https://github.com/PerryLink/dsh-research-report)** |  |
-| **[dsh-review-reply-check](https://github.com/PerryLink/dsh-review-reply-check)** |  |
-| **[dsh-rulefile-check](https://github.com/PerryLink/dsh-rulefile-check)** |  |
-| **[dsh-safety-brief-check](https://github.com/PerryLink/dsh-safety-brief-check)** |  |
-| **[dsh-scaffold](https://github.com/PerryLink/dsh-scaffold)** |  |
-| **[dsh-score](https://github.com/PerryLink/dsh-score)** | 🧊 फ़्रोज़न — रेपो README देखें |
-| **[dsh-security-pack](https://github.com/PerryLink/dsh-security-pack)** |  |
-| **[dsh-session-pin](https://github.com/PerryLink/dsh-session-pin)** | 🚫 सेवानिवृत्त — रिपॉज़िटरी README देखें |
-| **[dsh-session-sync](https://github.com/PerryLink/dsh-session-sync)** |  |
-| **[dsh-site-log-check](https://github.com/PerryLink/dsh-site-log-check)** |  |
-| **[dsh-soe-decision-check](https://github.com/PerryLink/dsh-soe-decision-check)** |  |
-| **[dsh-soilwater-check](https://github.com/PerryLink/dsh-soilwater-check)** |  |
-| **[dsh-sop-sync-check](https://github.com/PerryLink/dsh-sop-sync-check)** |  |
-| **[dsh-spc-gbt-adapter](https://github.com/PerryLink/dsh-spc-gbt-adapter)** |  |
-| **[dsh-talk](https://github.com/PerryLink/dsh-talk)** |  |
-| **[dsh-team-rooms](https://github.com/PerryLink/dsh-team-rooms)** | 🚫 सेवानिवृत्त — रिपॉज़िटरी README देखें |
-| **[dsh-tender-extract](https://github.com/PerryLink/dsh-tender-extract)** |  |
-| **[dsh-tender-matrix](https://github.com/PerryLink/dsh-tender-matrix)** |  |
-| **[dsh-test-drive](https://github.com/PerryLink/dsh-test-drive)** |  |
-| **[dsh-warranty-calc](https://github.com/PerryLink/dsh-warranty-calc)** |  |
+## अक्सर पूछे जाने वाले प्रश्न
 
-</details>
+**प्रश्न: बटन पर क्लिक करने पर `no model route` क्यों दिखता है?**
+`request/header` भरने के लिए किसी भी सेशन में कम से कम एक संदेश भेजें, या `provider` और `model` दोनों को स्पष्ट रूप से कॉन्फ़िगर करें।
+
+**प्रश्न: क्या यह DSH के अंतर्निहित UI लोकेल की जगह लेता है?**
+नहीं। यह DSH के 8 अंतर्निहित UI लोकेल के साथ-साथ वार्तालाप सामग्री और तृतीय-पक्ष प्लगइन टेक्स्ट का अनुवाद करता है।
+
+## इकोसिस्टम और इंटरऑपरेबिलिटी
+
+`dsh-translate` PerryLink DSH प्लगइन परिवार का हिस्सा है और `dsh-composer-history` तथा `dsh-output-styles` के साथ सहजता से काम करता है। [docs/family.md](docs/family.md) में सभी 99 प्लगइन का पूर्ण कैटलॉग देखें।
+
+## विकास और लाइसेंस
+
+```sh
+pnpm install
+pnpm run check
+```
+
+[Apache-2.0](LICENSE) के तहत लाइसेंस प्राप्त।
+
+<!-- automd:footer -->
