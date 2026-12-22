@@ -1,6 +1,6 @@
 {
   "name": "dsh-translate",
-  "version": "0.3.20",
+  "version": "0.3.21",
   "description": "Full-page translation for DeepSeek Harness: translate rendered Web GUI prose into your target language with your own model route while preserving code, paths, commands, identifiers, numbers, and product names as a display-only layer.",
   "keywords": [
     "dsh-plugin",
