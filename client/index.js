@@ -491,10 +491,10 @@ window.__ModuleLoader__.load({
       host.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:2147483000;display:flex;gap:6px;align-items:center;font:12px/1.4 system-ui,sans-serif'
       var button = document.createElement('button')
       button.type = 'button'
-      button.style.cssText = 'cursor:pointer;border:1px solid rgba(125,125,125,.45);border-radius:999px;padding:7px 12px;background:rgba(30,30,30,.82);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)'
+      button.style.cssText = 'cursor:pointer;border:1px solid var(--dsw-alias-border-l2, rgba(125,125,125,.45));border-radius:999px;padding:7px 12px;background:var(--dsw-alias-bg-overlay, var(--dsw-alias-bg-layer-2, rgba(30,30,30,.82)));color:var(--dsw-alias-label-primary, #fff);box-shadow:var(--dsw-elevation-prominent, 0 2px 10px rgba(0,0,0,.25))'
       host.appendChild(button)
       var errorBadge = document.createElement('span')
-      errorBadge.style.cssText = 'max-width:280px;color:#ffb4a8;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'
+      errorBadge.style.cssText = 'max-width:280px;color:var(--dsw-alias-state-error-primary, #dc2626);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'
       host.appendChild(errorBadge)
       document.body.appendChild(host)
 
