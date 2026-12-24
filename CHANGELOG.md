@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.0] - 2026-12-24
+
+### Changed
+
+- feat(compat): align auxiliary translation routing with DSH 0.4.0 AuxiliaryModel.bindSlot
+- fix(compat): probe singular auxiliaryModel key for DSH 0.4.0-alpha.1
+- feat(compat): probe DSH 0.4.0 auxiliary translation model route before session fallback
+- style(theme): adapt client UI to DSH dark mode (--dsw-alias-* tokens)
+
 ## [0.3.17] - 2026-12-15
 
 ### Fixed
