@@ -44,7 +44,7 @@ test('client apply mounts the Remote contribution and the page control', async (
   assert.equal(state.mounted.descriptors.length, 2)
   assert.equal(state.registered.ns, 'translate')
   assert.ok(document.querySelector('[data-dsh-translate-ui]') !== null)
-  assert.deepEqual(state.injected[0], ['remote.translatePage'])
+  assert.deepEqual(state.injected[0], ['remote:translatePage'])
 })
 
 test('client apply prefers the configured targetLang returned by status', async () => {

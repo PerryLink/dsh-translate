@@ -535,7 +535,7 @@ window.__ModuleLoader__.load({
     async function apply(ctx) {
       ctx.effect(function () { return ctx.locale.register(NS, DICTS) }, 'dsh-translate: dictionaries')
       await ctx.remote.$mount({ package: PACKAGE, descriptors: INVOCATIONS })
-      ctx.inject(['remote.translatePage'], function (scope) {
+      ctx.inject(['remote:translatePage'], function (scope) {
         var t = scope.locale.bind(NS)
         var api = {
           status: function () { return Promise.resolve(scope.remote.translatePage.status()).then(unwrap) },
