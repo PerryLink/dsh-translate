@@ -84,7 +84,7 @@ export function apply(ctx, config) {
     config: resolved,
     sessions: ctx.sessions,
     getLlm: () => ctx.get('llm'),
-    getAuxiliary: () => ctx.get('auxiliaryModels') ?? ctx.get('llmAuxiliary'),
+    getAuxiliary: () => ctx.get('auxiliaryModel') ?? ctx.get('auxiliaryModels') ?? ctx.get('llmAuxiliary'),
   })
 }
 
