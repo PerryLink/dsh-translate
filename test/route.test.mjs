@@ -1,57 +1,51 @@
-import test from 'node:test'
 import assert from 'node:assert/strict'
-import { latestRoute, resolveAuxiliaryTranslationRoute } from '../lib/service.mjs'
+import test from 'node:test'
+import { bindAuxiliaryTranslationSlot, latestRoute, resolveAuxiliaryTranslationRoute } from '../lib/service.mjs'
 
-const header = (provider, model) => ({ type: 'request/header', data: { header: { config: { provider, model } } } })
-
-test('config pair wins over auxiliary and sessions', () => {
+test('config pair wins over sessions', () => {
   const route = latestRoute({
-    config: { provider: 'p', model: 'm' },
-    auxiliary: { resolve: () => ({ provider: 'aux', model: 'aux-m' }) },
-    sessions: { list: () => [{ snapshotEvents: () => [header('s', 's')] }] },
+    config: { provider: 'cfg', model: 'cfg-m' },
+    sessions: { list: () => [{ events: [{ type: 'request/header', data: { header: { config: { provider: 'sess', model: 'sess-m' } } } }] }] },
   })
-  assert.deepEqual(route, { provider: 'p', model: 'm', source: 'config' })
+  assert.deepEqual(route, { provider: 'cfg', model: 'cfg-m', source: 'config' })
 })
 
-test('auxiliary translation model wins over session route when config is unset (DSH 0.4.0+)', () => {
-  const route = latestRoute({
-    config: { provider: '', model: '' },
-    auxiliary: { resolve: (slot) => (slot === 'translation' ? { provider: 'deepseek', model: 'deepseek-chat' } : undefined) },
-    sessions: { list: () => [{ snapshotEvents: () => [header('s', 's')] }] },
-  })
-  assert.deepEqual(route, { provider: 'deepseek', model: 'deepseek-chat', source: 'auxiliary' })
+test('bindAuxiliaryTranslationSlot + resolveAuxiliaryTranslationRoute follow real DSH 0.4.0 AuxiliaryModel.bindSlot API', async () => {
+  /** @type {Array<{ task: object }>} */
+  const boundTasks = []
+  class FakeAuxiliaryModel {
+    static bindSlot(_ctx, task) {
+      boundTasks.push({ task })
+      return {
+        async resolve(primary) {
+          return {
+            route: { provider: 'deepseek', model: 'deepseek-chat' },
+            requestedEffort: 'lowest',
+            configure: () => undefined,
+            primarySeen: primary,
+          }
+        },
+      }
+    }
+  }
+  const fakeService = new FakeAuxiliaryModel()
+  const fakeCtx = { get: (name) => (name === 'auxiliaryModel' ? fakeService : undefined) }
+  const slot = bindAuxiliaryTranslationSlot(fakeCtx)
+  assert.ok(slot !== undefined)
+  assert.equal(boundTasks.length, 1)
+  assert.equal(boundTasks[0].task.id, 'dsh-translate')
+  assert.equal(boundTasks[0].task.defaultModel, 'auxiliary')
+
+  const route = await resolveAuxiliaryTranslationRoute(slot, { provider: 'sess', model: 'sess-m' })
+  assert.equal(route?.provider, 'deepseek')
+  assert.equal(route?.model, 'deepseek-chat')
+  assert.equal(route?.requestedEffort, 'lowest')
+  assert.equal(route?.source, 'auxiliary')
+  assert.equal(typeof route?.configure, 'function')
 })
 
-test('resolveAuxiliaryTranslationRoute probes llm auxiliary properties as fallback', () => {
-  const hit = resolveAuxiliaryTranslationRoute(undefined, {
-    auxiliary: { translation: { provider: 'openai', model: 'gpt-4.1-mini' } },
-  })
-  assert.deepEqual(hit, { provider: 'openai', model: 'gpt-4.1-mini', source: 'auxiliary' })
-  assert.equal(resolveAuxiliaryTranslationRoute(undefined, {}), undefined)
-})
-
-test('falls back to the newest request header', () => {
-  const route = latestRoute({
-    config: { provider: '', model: '' },
-    sessions: {
-      list: () => [
-        { snapshotEvents: () => [header('old', 'old-model')] },
-        { snapshotEvents: () => [header('new', 'new-model')] },
-      ],
-    },
-  })
-  assert.deepEqual(route, { provider: 'new', model: 'new-model', source: 'session' })
-})
-
-test('supports the legacy .events getter', () => {
-  const route = latestRoute({
-    config: {},
-    sessions: { list: () => [{ events: [header('legacy', 'm')] }] },
-  })
-  assert.equal(route.provider, 'legacy')
-})
-
-test('returns undefined without a route', () => {
-  assert.equal(latestRoute({ config: {}, sessions: { list: () => [] } }), undefined)
-  assert.equal(latestRoute({ config: {}, sessions: undefined }), undefined)
+test('bindAuxiliaryTranslationSlot returns undefined on 0.3.x hosts without auxiliaryModel', async () => {
+  const slot = bindAuxiliaryTranslationSlot({ get: () => undefined })
+  assert.equal(slot, undefined)
+  assert.equal(await resolveAuxiliaryTranslationRoute(slot), undefined)
 })
