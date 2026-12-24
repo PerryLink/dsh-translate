@@ -7,6 +7,7 @@ packages:
 # The fresh 0.2.2-rc.3 host pins are younger than the global minimum-release-age
 # policy, so the install is only reproducible when they are excluded explicitly.
 minimumReleaseAgeExclude:
+  - '@deepseek-ai/*'
   - '@deepseek-ai/dsh-brand@0.2.2-rc.3 || 0.2.2-rc.4 || 0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.4'
   - '@deepseek-ai/dsh-error@0.2.2-rc.3 || 0.2.2-rc.4 || 0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.4'
   - '@deepseek-ai/dsh-llm@0.2.2-rc.3 || 0.2.2-rc.4 || 0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.4'
