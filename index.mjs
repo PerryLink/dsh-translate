@@ -84,8 +84,9 @@ export function apply(ctx, config) {
     config: resolved,
     sessions: ctx.sessions,
     getLlm: () => ctx.get('llm'),
+    getAuxiliary: () => ctx.get('auxiliaryModels') ?? ctx.get('llmAuxiliary'),
   })
 }
 
 export { TranslateService } from './lib/service.mjs'
-export { latestRoute, sessionEvents } from './lib/service.mjs'
+export { latestRoute, resolveAuxiliaryTranslationRoute, sessionEvents } from './lib/service.mjs'
