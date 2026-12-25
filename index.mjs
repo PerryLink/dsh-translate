@@ -78,6 +78,11 @@ export function resolveConfig(raw) {
  * @param {object} [config] - raw loader config.
  */
 export function apply(ctx, config) {
+  if (config && typeof config === 'object' && ('repair' in config || 'rosettaDataPath' in config)) {
+    ctx.logger?.warn(
+      'dsh-translate: legacy 0.2.x keys (`repair` / `rosettaDataPath`) are ignored in 0.3+; install `dsh-param-repair` for vendor parameter mapping and JSON repair.',
+    )
+  }
   const resolved = resolveConfig(config)
   if (!resolved.enabled) return
   ctx.plugin(TranslateService, {
