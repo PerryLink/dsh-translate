@@ -35,6 +35,8 @@ dsh plugin --profile web add dsh-translate
 2. Reload the DSH Web GUI and make sure your profile has a working `llm` route (send one message in any session to establish `request/header`, or set `provider` / `model` explicitly).
 3. Click the floating translate button in the bottom-right corner to translate the page; click again to restore the original text instantaneously.
 
+> **Scope & cost note**: Works in **DSH Web GUI only** (not `dsh tui`). Clicking the translate button consumes tokens on your configured DSH model route — keep `reasoningEffort: "off"` to minimize latency and cost.
+
 ## Core Capabilities
 
 - **Placeholder Masking for Technical Tokens**: Shields `code`/`pre` blocks, paths, globs, commands, URLs, emails, environment variables, identifiers, versions, hashes, numbers, and glossary terms; any segment where the model drops, alters, or adds a placeholder automatically falls back to its original text.
