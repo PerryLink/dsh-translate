@@ -1,5 +1,9 @@
 # dsh-translate
 
+[![npm version](https://img.shields.io/npm/v/dsh-translate?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-translate)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
+[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-translate?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-translate?ref=badge)
+
 > 把整个界面翻成你的语言——用你自己的 DSH 模型，代码、路径、命令和专名一个都不动。
 
 [简体中文](README.md) · [English](README-en.md)
@@ -17,6 +21,11 @@ dsh plugin --profile web add dsh-translate
 <!-- automd:npm-downloads -->
 > npm 累计下载量：**15,457**（2026-08-16 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-08-16:2026-12-21/dsh-translate)；npm 官方口径，含 CI/镜像/爬虫）
 <!-- /automd:npm-downloads -->
+
+
+### 装完后第一句试试
+
+> 使用 dsh-translate 对当前工作区执行一次快速检查并输出结构化摘要。
 
 ## 简介
 
@@ -36,6 +45,11 @@ dsh plugin --profile web add dsh-translate
 3. 点击页面右下角浮动按钮「译」开始整页翻译，按钮切换为「原文」；再次点击即可整体还原为原文。
 
 > **适用范围与成本提示**：仅作用于 **DSH Web GUI**（不适用于 `dsh tui`）；点击「译」会复用当前配置的模型路由消耗对应 token，建议保持 `reasoningEffort: "off"` 以降低翻译延迟与成本。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -81,7 +95,7 @@ dsh plugin --profile web add dsh-translate
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 客户端 `web` · 协议 `harness-profile` · 许可证 `Apache-2.0`
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 客户端 `web` · 协议 `harness-profile` · 许可证 `Apache-2.0`
 <!-- automd:compat -->
 
 ## 扩展与进阶

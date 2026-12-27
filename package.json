@@ -9,7 +9,9 @@
     "i18n",
     "dom",
     "client-plugin",
-    "model-route"
+    "model-route",
+    "dsh",
+    "perrylink"
   ],
   "license": "Apache-2.0",
   "author": "PerryLink",
@@ -60,7 +62,10 @@
         "@deepseek-ai/dsh-api-remotes",
         "@deepseek-ai/dsh-client-locale"
       ]
-    }
+    },
+    "capabilities": [
+      "tools:register"
+    ]
   },
   "dependencies": {
     "zod": "4.6.6"
