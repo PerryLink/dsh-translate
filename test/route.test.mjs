@@ -34,7 +34,7 @@ test('bindAuxiliaryTranslationSlot + resolveAuxiliaryTranslationRoute follow rea
   assert.ok(slot !== undefined)
   assert.equal(boundTasks.length, 1)
   assert.equal(boundTasks[0].task.id, 'dsh-translate')
-  assert.equal(boundTasks[0].task.defaultModel, 'auxiliary')
+  assert.equal(boundTasks[0].task.defaultModel, 'primary')
 
   const route = await resolveAuxiliaryTranslationRoute(slot, { provider: 'sess', model: 'sess-m' })
   assert.equal(route?.provider, 'deepseek')
