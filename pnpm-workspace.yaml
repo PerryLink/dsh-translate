@@ -20,3 +20,4 @@ minimumReleaseAgeExclude:
   - '@deepseek-ai/cordis@4.2.1'
   - '@deepseek-ai/cosmokit@1.10.1'
   - '@deepseek-ai/schemastery@3.20.1'
+  - '@perrylink/dsh-core@0.1.0'
