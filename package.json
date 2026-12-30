@@ -85,7 +85,8 @@
     "@deepseek-ai/dsh-typert-protocol": "0.4.0-alpha.1",
     "@deepseek-ai/schemastery": "3.20.2-alpha.3",
     "jsdom": "^30.1.3",
-    "oxlint": "^0.18.1"
+    "oxlint": "^0.18.1",
+    "@perrylink/dsh-core": "^0.1.0"
   },
   "engines": {
     "node": "^24.22.3 || >=26.13.1",
