@@ -8,6 +8,7 @@
 
 import z from '@deepseek-ai/schemastery'
 import { TranslateService } from './lib/service.mjs'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 /** Plugin name used by the Loader row and the client bundle. */
 export const name = 'dsh-translate'
@@ -78,7 +79,7 @@ export function resolveConfig(raw) {
  * @param {object} [config] - raw loader config.
  */
 export function apply(ctx, config) {
-  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   if (config && typeof config === 'object' && ('repair' in config || 'rosettaDataPath' in config)) {
     ctx.logger?.warn(
       'dsh-translate: legacy 0.2.x keys (`repair` / `rosettaDataPath`) are ignored in 0.3+; install `dsh-param-repair` for vendor parameter mapping and JSON repair.',
