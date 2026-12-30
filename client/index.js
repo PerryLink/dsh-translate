@@ -533,9 +533,12 @@ window.__ModuleLoader__.load({
     var inject = ['locale', 'remote']
 
     async function apply(ctx) {
+      if (ctx && ctx.fiber && (ctx.fiber.isDisposed || (ctx.fiber.signal && ctx.fiber.signal.aborted))) return
       ctx.effect(function () { return ctx.locale.register(NS, DICTS) }, 'dsh-translate: dictionaries')
       await ctx.remote.$mount({ package: PACKAGE, descriptors: INVOCATIONS })
+      if (ctx && ctx.fiber && (ctx.fiber.isDisposed || (ctx.fiber.signal && ctx.fiber.signal.aborted))) return
       ctx.inject(['remote:translatePage'], function (scope) {
+        if ((ctx && ctx.fiber && (ctx.fiber.isDisposed || (ctx.fiber.signal && ctx.fiber.signal.aborted))) || (scope && scope.fiber && (scope.fiber.isDisposed || (scope.fiber.signal && scope.fiber.signal.aborted)))) return
         var t = scope.locale.bind(NS)
         var api = {
           status: function () { return Promise.resolve(scope.remote.translatePage.status()).then(unwrap) },
