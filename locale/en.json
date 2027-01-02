@@ -2,6 +2,6 @@
   "meta": {
     "title": "Full-page translation",
     "description": "Translate rendered Web GUI prose into your target language with your own DSH model route while preserving code, paths, commands, identifiers, and product names.",
-    "detail": "README-en.md"
+    "detail": "docs/MARKET-en.md"
   }
 }

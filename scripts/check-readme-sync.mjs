@@ -10,15 +10,21 @@ import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const README_RE = /^README(?:[-.](?:[a-z]{2}(?:-[a-zA-Z]{2})?))?\.md$/u
-const CONFIG_HEADING_RE = /^##\s+(?:Configuration|Config|Configuración|Configuração|配置|配置项|配置说明|कॉन्फ़िगरेशन|कॉन्फ़िगर)(?:\s|$)/iu
+const CONFIG_HEADING_RE = /^##\s+(?:Configuration|Config|Configuración|Configuração|Konfiguration|Конфигурация|配置|配置项|配置说明|設定|構成|구성|कॉन्फ़िगरेशन|कॉन्फ़िगर)(?:\s|$)/iu
 const SEPARATOR_ROW_RE = /^\|\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s*$/u
 const INSTALL_RE = /\b(?:dsh|dsh1024)\s+plugin\s+(?:--profile\s+\S+\s+add|install)\s+[^\r\n`"|)]+/gu
 
 const HEADER_CELLS = new Set([
   'key', 'flag', 'option', 'name', 'setting', 'field', 'parameter', 'param', 'env', 'variable', 'property',
   '键', '配置键', '配置项', '参数', '选项', '字段', '属性', '名称', '变量',
+  '設定鍵', '設定項', '參數', '選項', '欄位', '名稱', '變數',
+  '設定キー', 'キー', 'オプション', '項目', 'パラメーター', 'パラメータ', '名前',
+  '설정 키', '키', '옵션', '매개변수', '필드', '이름', '설정',
   'clave', 'opción', 'opcion', 'nombre', 'parámetro', 'parametro', 'campo', 'configuración', 'configuracion', 'ajuste',
   'chave', 'opção', 'opcao', 'nome', 'parâmetro', 'parametro', 'configuração', 'configuracao',
+  'clé', 'cle', 'paramètre', 'parametre', 'champ', 'nom', 'réglage', 'reglage',
+  'schlüssel', 'schluessel', 'einstellung', 'feld', 'wert',
+  'ключ', 'параметр', 'опция', 'поле', 'имя', 'настройка',
   'कुंजी', 'विकल्प', 'नाम', 'पैरामीटर', 'फ़ील्ड', 'सेटिंग',
 ])
 

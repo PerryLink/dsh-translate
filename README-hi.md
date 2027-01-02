@@ -2,7 +2,7 @@
 
 > अपने स्वयं के DSH मॉडल रूट का उपयोग करके पूरे वेब UI को अपनी भाषा में अनुवाद करें — जबकि कोड, पथ, कमांड और उत्पाद नाम अपरिवर्तित रहते हैं।
 
-[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · हिन्दी
+[简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 ```sh
 dsh plugin --profile web add dsh-translate

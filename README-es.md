@@ -2,7 +2,7 @@
 
 > Traduce toda la interfaz web a tu idioma usando tu propia ruta de modelo DSH, manteniendo intactos el código, las rutas, los comandos y los nombres de productos.
 
-[简体中文](README.md) · [English](README-en.md) · Español · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 ```sh
 dsh plugin --profile web add dsh-translate
